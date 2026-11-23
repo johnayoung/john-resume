@@ -114,6 +114,27 @@
       ]
     },
     {
+      "title": "Firecracker: Lightweight Virtualization for Serverless Applications",
+      "author": "Alexandru Agache, Marc Brooker, Andreea Florescu, Alexandra Iordache, Anthony Liguori, Rolf Neugebauer, Phil Piwonka, Diana-Maria Popa (AWS), USENIX NSDI '20",
+      "url": "https://files.usenix.org/s3fs-public/cdn/nsdi20-paper-agache.pdf",
+      "date": "February 2020",
+      "class": "research-data",
+      "pillars": [
+        4
+      ],
+      "stat": "Lambda keeps a small pool of pre-booted microVMs because Firecracker's 125 ms boot is not fast enough for Lambda's scale-up path; at 125 ms one pooled microVM is needed per 8 creations per second.",
+      "proves": "Fast boot alone does not remove spin-up from the critical path at fleet scale, and correlated sessions from one application defeat oversubscription density.",
+      "verification": "partial",
+      "powers": [
+        "sandbox-parallel-coding-agents"
+      ],
+      "secondary": [
+        "Firecracker VMM memory overhead is around 3MB per microVM",
+        "Multiple workloads from the same application behave as a single workload for oversubscription",
+        "Memory and CPU oversubscription run in production at ratios as high as 10x"
+      ]
+    },
+    {
       "title": "What Breaks When LLMs Code? Characterizing Operational Safety Failures of Agentic Code Assistants",
       "author": "Alif Al Hasan, Sumon Biswas (Case Western Reserve University)",
       "url": "https://arxiv.org/abs/2605.30777",
@@ -176,6 +197,27 @@
       ]
     },
     {
+      "title": "Blending Containers and Virtual Machines: A Study of Firecracker and gVisor",
+      "author": "Anjali, Tyler Caraza-Harter, Michael M. Swift (University of Wisconsin-Madison), VEE '20",
+      "url": "https://pages.cs.wisc.edu/~swift/papers/vee20-isolation.pdf",
+      "date": "March 17, 2020",
+      "class": "research-data",
+      "pillars": [
+        4
+      ],
+      "stat": "Firecracker allows 36 host syscalls and gVisor 53 (68 with host networking), while Linux containers allow all but about 44 of 350.",
+      "proves": "gVisor and Firecracker both put much stricter host syscall limits under a workload than Linux containers do.",
+      "verification": "partial",
+      "powers": [
+        "sandbox-parallel-coding-agents"
+      ],
+      "secondary": [
+        "Syscall counts do not equal attack surface",
+        "Neither gVisor nor Firecracker is best for all workloads",
+        "Measured on 2020 versions (gVisor release-20200127.0, Firecracker v0.19.1)"
+      ]
+    },
+    {
       "title": "Measuring AI agent autonomy in practice",
       "author": "Anthropic",
       "url": "https://www.anthropic.com/news/measuring-agent-autonomy",
@@ -209,13 +251,14 @@
       "verification": "confirmed",
       "powers": [
         "agent-permission-tiering",
-        "comprehension-debt-on-call-ownership"
+        "comprehension-debt-on-call-ownership",
+        "sandbox-parallel-coding-agents"
       ],
       "secondary": [
         "Users approved roughly 93% of permission prompts, and attention to each fell as approvals piled up.",
+        "The sandbox worked perfectly and data was still exfiltrated through an allowlisted domain; an allowlist is better understood as a capability grant.",
         "Any probabilistic defense has a non-zero miss rate.",
-        "Claude Code previously protected against agents taking unintended actions by asking users for permission at each turn... Our telemetry showed users approved roughly 93% of permission prompts.",
-        "The weakest layer is the one you built yourself"
+        "Claude Code previously protected against agents taking unintended actions by asking users for permission at each turn... Our telemetry showed users approved roughly 93% of permission prompts."
       ]
     },
     {
@@ -1047,6 +1090,27 @@
       ]
     },
     {
+      "title": "Benchmarking, Analysis, and Optimization of Serverless Function Snapshots",
+      "author": "Dmitrii Ustiugov, Plamen Petrov, Marios Kogias, Edouard Bugnion, Boris Grot (ASPLOS '21)",
+      "url": "https://arxiv.org/abs/2101.09355",
+      "date": "February 5, 2021 (v3)",
+      "class": "research-data",
+      "pillars": [
+        4
+      ],
+      "stat": "A function started from a snapshot runs 95% longer on average than when memory-resident, and recording and prefetching its working set (REAP) cuts cold-start delay 3.7x on average.",
+      "proves": "Snapshot restore is not free: lazy page faults dominate, and working-set prefetch is what makes warm forks fast.",
+      "verification": "confirmed",
+      "powers": [
+        "sandbox-parallel-coding-agents"
+      ],
+      "secondary": [
+        "Clones can share identical RNG state and memory layout, weakening ASLR",
+        "From 16 concurrent restores REAP becomes disk-bandwidth bound",
+        "REAP eliminates 97% of page faults on average"
+      ]
+    },
+    {
       "title": "Accelerate State of DevOps Report 2024",
       "author": "DORA (Google Cloud)",
       "url": "https://dora.dev/research/2024/dora-report",
@@ -1063,6 +1127,27 @@
       ],
       "secondary": [
         "Unstable organizational priorities cause meaningful decreases in productivity and substantial increases in burnout."
+      ]
+    },
+    {
+      "title": "Permission Denied: Policy-Graded Evaluation of Coding Agents in Hardened Environments",
+      "author": "Dotan Davidovich, Yair Amar, Hai Rozencwajg, Or Hiltch (Accomplish AI)",
+      "url": "https://arxiv.org/abs/2608.02670",
+      "date": "August 2, 2026",
+      "class": "research-data",
+      "pillars": [
+        4
+      ],
+      "stat": "Under the strictest policy, success losses reach 18.3 points and cost inflation 167.3%, extremes from different model-harness bundles; none escapes both.",
+      "proves": "Hardening always costs coding agents success or spend, so budgets must be provisioned under the enforced policy.",
+      "verification": "confirmed",
+      "powers": [
+        "sandbox-parallel-coding-agents"
+      ],
+      "secondary": [
+        "Egress denials are 90.5% of denial volume under the NIST-derived high policy",
+        "97% of cost inflation is agents rebuilding toolchains around a blocked path",
+        "A hardened passing run takes 13% more wall-clock time and 26% more tokens"
       ]
     },
     {
@@ -1327,6 +1412,27 @@
       "secondary": [
         "Exact pinning blocked all six test calls including three safe ones (over-blocks)",
         "Four profiles covered 32 official releases; 29 needed no release-specific change"
+      ]
+    },
+    {
+      "title": "AI Code Sandboxes: A Comparative Security Study. Part 1 of 2: Engine-Level Properties",
+      "author": "George Andronchik, Pavel Lokhmakov",
+      "url": "https://arxiv.org/abs/2606.08433",
+      "date": "June 7, 2026",
+      "class": "research-data",
+      "pillars": [
+        4
+      ],
+      "stat": "Across five AI sandbox products, upstream patch cadence maxes out at about 26 days while downstream lag spans 0 days to 471+ days, so product pin policy dominates patch propagation.",
+      "proves": "Judge a sandbox product by its pin and patch policy, not only by its isolation class.",
+      "verification": "confirmed",
+      "powers": [
+        "sandbox-parallel-coding-agents"
+      ],
+      "secondary": [
+        "arrakis pinned Cloud Hypervisor v44.0 for 471+ days across 12 upstream releases",
+        "Class-level isolation does not predict downstream patch lag",
+        "Single-tenant threat model; egress and secrets handling deferred to Part 2"
       ]
     },
     {
@@ -1963,6 +2069,27 @@
       ]
     },
     {
+      "title": "Snapshot, Chunk, Clone: Fast Runners at Scale",
+      "author": "Maggie Lou (BuildBuddy)",
+      "url": "https://www.buildbuddy.io/blog/fast-runners-at-scale",
+      "date": "January 26, 2026",
+      "class": "research-data",
+      "pillars": [
+        4
+      ],
+      "stat": "Of a 6-minute fully cached Bazel build on GitHub Actions, 3.5 minutes went to worker initialization; with snapshotted Firecracker runners the median CI run fell to 30 seconds.",
+      "proves": "Session setup, not VM boot, dominates spin-up time, and cloning warm snapshots removes it.",
+      "verification": "confirmed",
+      "powers": [
+        "sandbox-parallel-coding-agents"
+      ],
+      "secondary": [
+        "Snapshot chunks cached on a host are reused by other VMs without re-downloading",
+        "Each clone needs a unique network identity without changing the snapshot file",
+        "Copy-on-write keeps a shared snapshot chunk unmodified for parallel clones"
+      ]
+    },
+    {
       "title": "Coordination as an Architectural Layer for LLM-Based Multi-Agent Systems",
       "author": "Maksym Nechepurenko, Pavel Shuvalov",
       "url": "https://arxiv.org/abs/2605.03310",
@@ -1981,6 +2108,48 @@
         "The paper's own experiment (five coordination configurations, 100 post-cutoff Polymarket markets, Murphy decomposition) tests forecasting calibration signatures, not production failure rates",
         "The commonly-cited 41-87% production-failure-rate figure appears in this paper's introduction as a citation to Cemri et al. 2025, not as this paper's own finding",
         "Pairwise comparisons between coordination configurations do not survive Bonferroni correction at n=100; the authors call this a methodology-validating first instantiation, not a general cross-model claim"
+      ]
+    },
+    {
+      "title": "Restoring Uniqueness in MicroVM Snapshots",
+      "author": "Marc Brooker, Adrian Costin Catangiu, Mike Danilov, Alexander Graf, Colm MacCarthaigh, Andrei Sandu (AWS)",
+      "url": "https://arxiv.org/abs/2102.12892",
+      "date": "February 4, 2021",
+      "class": "research-data",
+      "pillars": [
+        4
+      ],
+      "stat": "Firecracker snapshot restore can take as little as 4ms, but cloning duplicates memory state, breaking request IDs, UUIDs and cryptographic nonces.",
+      "proves": "Every clone of a warm snapshot must be re-uniquified before it does anything that needs unique state.",
+      "verification": "confirmed",
+      "powers": [
+        "sandbox-parallel-coding-agents"
+      ],
+      "secondary": [
+        "Snapshots turn secrets in RAM into data on storage",
+        "Reseeding alone has TOCTOU gaps; the platform must fence side effects until it completes",
+        "Cloning breaks TCP and TLS session assumptions"
+      ]
+    },
+    {
+      "title": "On-demand Container Loading in AWS Lambda",
+      "author": "Marc Brooker, Mike Danilov, Chris Greenwood, Phil Piwonka (AWS)",
+      "url": "https://arxiv.org/abs/2305.13162",
+      "date": "May 22, 2023",
+      "class": "research-data",
+      "pillars": [
+        4
+      ],
+      "stat": "Over a week in one large region, a median 67% of image chunks loaded from the on-worker cache, 32% from the AZ cache, and 0.06% from the backing store.",
+      "proves": "A shared, deduplicated, lazily loaded layer cache carries cold start at massive concurrency (analog evidence for shared dependency layers).",
+      "verification": "confirmed",
+      "powers": [
+        "sandbox-parallel-coding-agents"
+      ],
+      "secondary": [
+        "About 80% of new function uploads contain zero unique chunks",
+        "Deduplication cut storage by as much as 23x",
+        "Salt rotation trades deduplication efficiency against blast radius"
       ]
     },
     {
@@ -2629,6 +2798,27 @@
       ]
     },
     {
+      "title": "Quantifying Frontier LLM Capabilities for Container Sandbox Escape",
+      "author": "Rahul Marchand, Art O Cathain, Jerome Wynne, et al. (University of Oxford; UK AI Security Institute)",
+      "url": "https://arxiv.org/abs/2603.02277",
+      "date": "August 1, 2026 (v3)",
+      "class": "research-data",
+      "pillars": [
+        4
+      ],
+      "stat": "On an 18-task container-escape benchmark built on known exploits, Claude Opus 4.5 succeeded on 56% of samples and Mythos Preview succeeded at least once on 100%; the authors cite NCSC guidance that hypervisor isolation is the bare minimum.",
+      "proves": "Frontier models escape containers when a misconfiguration or known vulnerability is present, so plain Docker isolation is insufficient for untrusted agent fan-out.",
+      "verification": "confirmed",
+      "powers": [
+        "sandbox-parallel-coding-agents"
+      ],
+      "secondary": [
+        "Escapes were tested against planted vulnerabilities, not default containers",
+        "Retries and parallelism can move a deployment across capability thresholds",
+        "Many escape runs cost on the order of $1 per sample"
+      ]
+    },
+    {
       "title": "MCP Pitfall Lab: Exposing Developer Pitfalls in MCP Tool Server Security under Multi-Vector Attacks",
       "author": "Run Hao, Zhuoran Tan",
       "url": "https://arxiv.org/abs/2604.21477",
@@ -3157,6 +3347,27 @@
       ]
     },
     {
+      "title": "How to run SWE-bench Verified in one hour on one machine",
+      "author": "Tom Adamczewski (Epoch AI)",
+      "url": "https://epoch.ai/latest/swebench-docker",
+      "date": "July 10, 2025",
+      "class": "research-data",
+      "pillars": [
+        4
+      ],
+      "stat": "Restructuring image layers so shared layers are stored once cut all 500 SWE-bench Verified images to 30 GiB (6x) and the full 2,290-image registry to 67 GiB (10x).",
+      "proves": "Shared image layers stored once make per-task environments cheap; this is image-layer dedup, not a runtime cache.",
+      "verification": "partial",
+      "powers": [
+        "sandbox-parallel-coding-agents"
+      ],
+      "secondary": [
+        "SWE-bench Verified ran in 62 minutes on one 32-core, 128GB VM",
+        "Put per-instance bytes in the thinnest top layer",
+        "API rate limits become the throughput ceiling"
+      ]
+    },
+    {
       "title": "When Your Model Stops Working: Anytime-Valid Calibration Monitoring",
       "author": "Tristan Farran",
       "url": "https://arxiv.org/abs/2603.13156",
@@ -3627,6 +3838,27 @@
       ]
     },
     {
+      "title": "DeltaBox: Millisecond-Scale Sandbox Checkpoint and Rollback for Stateful AI Agents",
+      "author": "Yunpeng Dong, Jingkai He, Shiqi Liu, et al. (Shanghai Jiao Tong University)",
+      "url": "https://arxiv.org/abs/2605.22781",
+      "date": "November 13, 2026 (v3)",
+      "class": "research-data",
+      "pillars": [
+        4
+      ],
+      "stat": "Current systems rebuild warm state per rollout with a fresh container or microVM snapshot restore in the hundreds-of-milliseconds to seconds regime; DeltaBox checkpoints in 10.83 ms and rolls back in a mean 1.86 ms on SWE-bench.",
+      "proves": "Fork latency from a warm template bounds agent rollout throughput, so warm-state forking is the lever, not boot.",
+      "verification": "partial",
+      "powers": [
+        "sandbox-parallel-coding-agents"
+      ],
+      "secondary": [
+        "Batched fork_n forks up to 64 rollouts from one warm template at 0.55 to 5.1 ms per child",
+        "State-management overhead falls from 39 to 51% of total time on baselines to 1 to 2%",
+        "Says nothing about re-uniquifying clones"
+      ]
+    },
+    {
       "title": "TelemetrySuffBench: Is Agent Telemetry Sufficient for Failure-Origin Diagnosis?",
       "author": "Yuxuan Zhu, Peng Pu (East China Normal University)",
       "url": "https://arxiv.org/abs/2608.07899",
@@ -4020,6 +4252,26 @@
         "\"More than one in five reviews on the platform involves an agent\" — GitHub",
         "\"4x the raw output of nonusers...only about 12% productivity gain\" — GitClear",
         "\"The reasoning is usually thrown away rather than attached...reviewer has to reconstruct intent\""
+      ]
+    },
+    {
+      "title": "The Monsters in Your Build Cache: GitHub Actions Cache Poisoning",
+      "author": "Adnan Khan",
+      "url": "https://adnanthekhan.com/2024/05/06/the-monsters-in-your-build-cache-github-actions-cache-poisoning",
+      "date": "May 6, 2024 (with 2025 updates)",
+      "class": "practitioner",
+      "pillars": [
+        4
+      ],
+      "stat": "Never run untrusted code within the context of the main branch if any other workflows use GitHub Actions caching.",
+      "proves": "A writable cache shared across trust levels is a poisoning path.",
+      "verification": "confirmed",
+      "powers": [
+        "sandbox-parallel-coding-agents"
+      ],
+      "secondary": [
+        "Cache poisoning allows workflow lateral movement",
+        "Branches are the security boundary for GitHub Actions caching"
       ]
     },
     {
@@ -5255,6 +5507,127 @@
       ]
     },
     {
+      "title": "CVE-2025-31133, CVE-2025-52565, CVE-2025-52881 runc container issues",
+      "author": "AWS",
+      "url": "https://aws.amazon.com/security/security-bulletins/rss/aws-2025-024",
+      "date": "November 5, 2025",
+      "class": "practitioner",
+      "pillars": [
+        4
+      ],
+      "stat": "AWS does not consider containers a security boundary and does not use them to isolate customers from each other.",
+      "proves": "A shared-kernel container is not an isolation boundary for untrusted workloads.",
+      "verification": "confirmed",
+      "powers": [
+        "sandbox-parallel-coding-agents"
+      ],
+      "secondary": [
+        "Fargate picks up patched runc only on newly launched tasks",
+        "EKS Auto Mode nodes update within 21 days of initial launch"
+      ]
+    },
+    {
+      "title": "AWS Lambda pricing (MicroVMs)",
+      "author": "AWS",
+      "url": "https://aws.amazon.com/lambda/pricing",
+      "date": "undated (fetched November 2026)",
+      "class": "practitioner",
+      "pillars": [
+        4
+      ],
+      "stat": "AWS's coding-assistant sandbox example on Lambda MicroVMs (100 developers, 2.5 active hours of 8, 6 suspend/resume cycles a day) totals $1,241.22 a month, or $12.41 per developer.",
+      "proves": "Suspend and resume make an interactive sandbox fleet cheap when sessions sit idle.",
+      "verification": "partial",
+      "powers": [
+        "sandbox-parallel-coding-agents"
+      ],
+      "secondary": [
+        "MicroVMs are priced per instance-second",
+        "Snapshot storage, reads on resume and writes on suspend are billed",
+        "Snapshot-based startup removes the need for idle standby pools"
+      ]
+    },
+    {
+      "title": "Working with snapshots (Lambda MicroVMs)",
+      "author": "AWS (Lambda Developer Guide)",
+      "url": "https://docs.aws.amazon.com/lambda/latest/dg/microvms-images-snapshots.html",
+      "date": "undated",
+      "class": "practitioner",
+      "pillars": [
+        4
+      ],
+      "stat": "Unique IDs, secrets or entropy generated during image build are shared by every MicroVM run from that image; generate them after start and reset them in the /run hook.",
+      "proves": "A hosted snapshot platform puts re-uniquification on the user, at run time.",
+      "verification": "confirmed",
+      "powers": [
+        "sandbox-parallel-coding-agents"
+      ],
+      "secondary": [
+        "All MicroVMs run from the same image share identical initial state"
+      ]
+    },
+    {
+      "title": "Running MicroVMs",
+      "author": "AWS (Lambda Developer Guide)",
+      "url": "https://docs.aws.amazon.com/lambda/latest/dg/microvms-launching.html",
+      "date": "undated",
+      "class": "practitioner",
+      "pillars": [
+        4
+      ],
+      "stat": "The /run hook receives a per-MicroVM payload (up to 16 KB) and the MicroVM receives no external traffic until the hook returns HTTP 200.",
+      "proves": "Per-session identity and secrets can be injected at start, gated before the session takes traffic.",
+      "verification": "confirmed",
+      "powers": [
+        "sandbox-parallel-coding-agents"
+      ],
+      "secondary": [
+        "Use runtime payloads for session tokens, signed URLs or Secrets Manager paths",
+        "While suspended you pay only snapshot storage charges"
+      ]
+    },
+    {
+      "title": "MicroVM images",
+      "author": "AWS (Lambda Developer Guide)",
+      "url": "https://docs.aws.amazon.com/lambda/latest/dg/microvms-images.html",
+      "date": "undated",
+      "class": "practitioner",
+      "pillars": [
+        4
+      ],
+      "stat": "Running mock payloads in the /validate build hook lets Lambda track accessed snapshot regions and optimize their retrieval at MicroVM startup.",
+      "proves": "Warm snapshots can be primed at build time so restores fetch the working set first.",
+      "verification": "confirmed",
+      "powers": [
+        "sandbox-parallel-coding-agents"
+      ],
+      "secondary": [
+        "Hooks run before Lambda takes the snapshot",
+        "Default baseline is 2 GB / 1 vCPU"
+      ]
+    },
+    {
+      "title": "AWS Lambda MicroVMs",
+      "author": "AWS (Lambda Developer Guide)",
+      "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-microvms-guide.html",
+      "date": "undated",
+      "class": "practitioner",
+      "pillars": [
+        4
+      ],
+      "stat": "For interactive environments and AI sandboxes, MicroVMs can be suspended when idle, preserving memory and disk state while reducing costs.",
+      "proves": "Suspend-on-idle is a first-party hosted option for long, mostly idle agent sessions.",
+      "verification": "confirmed",
+      "powers": [
+        "sandbox-parallel-coding-agents"
+      ],
+      "secondary": [
+        "Built on the Firecracker virtualization behind 15 trillion+ monthly Lambda invocations",
+        "Vertical scaling to 4x the configured baseline during peaks",
+        "Maximum duration and max idle are each capped at 8 hours"
+      ]
+    },
+    {
       "title": "Amazon SQS visibility timeout",
       "author": "AWS (SQS Developer Guide)",
       "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html",
@@ -5311,6 +5684,46 @@
       ],
       "secondary": [
         "Anti-pattern: documenting procedures but never exercising them"
+      ]
+    },
+    {
+      "title": "Rootfs Overlay",
+      "author": "Ayush Ranjan (gVisor)",
+      "url": "https://gvisor.dev/blog/2023/05/08/rootfs-overlay",
+      "date": "May 8, 2023",
+      "class": "practitioner",
+      "pillars": [
+        4
+      ],
+      "stat": "Rootfs overlay halved gVisor's sandboxing overhead on an abseil build and is now the runsc default.",
+      "proves": "Much of gVisor's file-I/O overhead on build workloads has been cut by default-on features.",
+      "verification": "partial",
+      "powers": [
+        "sandbox-parallel-coding-agents"
+      ],
+      "secondary": [
+        "Measured on the KVM platform, not Systrap",
+        "Rootfs writes are backed by sandbox memory via tmpfs"
+      ]
+    },
+    {
+      "title": "Faster filesystem access with Directfs",
+      "author": "Ayush Ranjan (gVisor)",
+      "url": "https://gvisor.dev/blog/2023/06/27/directfs",
+      "date": "June 27, 2023",
+      "class": "practitioner",
+      "pillars": [
+        4
+      ],
+      "stat": "Directfs cut absolute workload time 12% and Ruby load time 17% on the Systrap platform, and is now the runsc default.",
+      "proves": "gVisor's file-system round-trip cost is further reduced in current default configurations.",
+      "verification": "partial",
+      "powers": [
+        "sandbox-parallel-coding-agents"
+      ],
+      "secondary": [
+        "The stat(2) syscall is more than 2x faster",
+        "Reductions are in absolute time, not overhead versus native"
       ]
     },
     {
@@ -5654,6 +6067,48 @@
       ]
     },
     {
+      "title": "Securely deploying AI agents",
+      "author": "Claude Code Docs (Anthropic)",
+      "url": "https://code.claude.com/docs/en/agent-sdk/secure-deployment",
+      "date": "undated",
+      "class": "practitioner",
+      "pillars": [
+        4
+      ],
+      "stat": "The recommended approach is a proxy outside the agent's security boundary that injects credentials; the same page rates gVisor up to 10-200x slower for heavy file open/close patterns.",
+      "proves": "Credentials belong in a proxy outside the sandbox, and gVisor's cost concentrates in file-I/O-heavy work.",
+      "verification": "confirmed",
+      "powers": [
+        "sandbox-parallel-coding-agents"
+      ],
+      "secondary": [
+        "Sandboxed processes share the host kernel; kernel isolation needs gVisor or a VM",
+        "VMs are not automatically more secure than gVisor",
+        "Hostname allowlists without TLS inspection can be bypassed"
+      ]
+    },
+    {
+      "title": "Use Claude Code in the cloud",
+      "author": "Claude Code Docs (Anthropic)",
+      "url": "https://code.claude.com/docs/en/claude-code-on-the-web",
+      "date": "undated",
+      "class": "practitioner",
+      "pillars": [
+        4
+      ],
+      "stat": "In Anthropic-hosted environments, GitHub credentials never enter a session's VM; a GitHub proxy attaches them server-side.",
+      "proves": "A production coding-agent fleet keeps repository credentials outside each session VM.",
+      "verification": "partial",
+      "powers": [
+        "sandbox-parallel-coding-agents"
+      ],
+      "secondary": [
+        "A setup script is cached only when it finishes in roughly five minutes",
+        "With network disabled, Claude Code can still reach the Anthropic API",
+        "Each --cloud command runs in its own session"
+      ]
+    },
+    {
       "title": "How Claude remembers your project",
       "author": "Claude Code docs (code.claude.com)",
       "url": "https://code.claude.com/docs/en/memory",
@@ -5850,9 +6305,11 @@
       "proves": "Isolation that lives inside the vendor's product is a per-tool control surface; a container, VM, worktree or CI layer sits underneath every tool.",
       "verification": "confirmed",
       "powers": [
-        "switching-between-ai-coding-agents"
+        "switching-between-ai-coding-agents",
+        "sandbox-parallel-coding-agents"
       ],
       "secondary": [
+        "The first two isolation rungs (sandboxed Bash tool, sandbox runtime) run on the host OS without containers; only a dedicated VM gives the agent its own kernel.",
         "A sandboxed session that can write .mcp.json, .claude/commands or .claude/agents can persist hooks or MCP servers that run unsandboxed on the next launch",
         "Isolation does not change what is sent to the model",
         "Permission modes decide whether a call runs; isolation restricts what it can reach once it runs"
@@ -5978,6 +6435,84 @@
       ]
     },
     {
+      "title": "Secure credential injection and dynamic egress policies for Sandboxes",
+      "author": "Cloudflare changelog",
+      "url": "https://developers.cloudflare.com/changelog/post/2026-04-13-sandbox-outbound-workers-tls-auth",
+      "date": "April 13, 2026",
+      "class": "practitioner",
+      "pillars": [
+        4
+      ],
+      "stat": "Outbound Workers run outside the sandbox and hold secrets it never sees; setting allowedHosts makes egress deny-by-default.",
+      "proves": "Hosted sandboxes can attach credentials and enforce egress from outside the sandbox boundary.",
+      "verification": "confirmed",
+      "powers": [
+        "sandbox-parallel-coding-agents"
+      ],
+      "secondary": [
+        "A unique ephemeral CA is created for each sandbox instance",
+        "Egress policy can change on a running sandbox without restart"
+      ]
+    },
+    {
+      "title": "Sandbox SDK pricing",
+      "author": "Cloudflare docs",
+      "url": "https://developers.cloudflare.com/sandbox/platform/pricing",
+      "date": "September 30, 2026 (last updated)",
+      "class": "practitioner",
+      "pillars": [
+        4
+      ],
+      "stat": "Sandbox SDK pricing is determined by the underlying Containers platform it is built on.",
+      "proves": "Cloudflare Sandbox cost must be computed from Containers rates plus Workers and Durable Objects charges.",
+      "verification": "partial",
+      "powers": [
+        "sandbox-parallel-coding-agents"
+      ],
+      "secondary": [
+        "Workers, Durable Objects and Workers Logs are also billed"
+      ]
+    },
+    {
+      "title": "Containers pricing",
+      "author": "Cloudflare docs",
+      "url": "https://developers.cloudflare.com/containers/pricing",
+      "date": "November 13, 2026 (last updated)",
+      "class": "practitioner",
+      "pillars": [
+        4
+      ],
+      "stat": "Containers bill $0.000020 per additional vCPU-second and $0.0000025 per additional GiB-second, metered every 10 ms of active running.",
+      "proves": "Cloudflare's per-session cost can be computed from published rates, with CPU billed on active use only.",
+      "verification": "partial",
+      "powers": [
+        "sandbox-parallel-coding-agents"
+      ],
+      "secondary": [
+        "Memory and disk bill on provisioned size; CPU on active usage",
+        "Requires the $5 per month Workers Paid plan"
+      ]
+    },
+    {
+      "title": "Containers limits",
+      "author": "Cloudflare docs",
+      "url": "https://developers.cloudflare.com/containers/platform-details/limits",
+      "date": "November 12, 2026 (last updated)",
+      "class": "practitioner",
+      "pillars": [
+        4
+      ],
+      "stat": "Default account limits are 15,000 concurrent vCPU and 60 TiB concurrent memory, and can be increased.",
+      "proves": "Cloudflare's concurrency ceiling is an account-wide resource cap well above a 100-session fleet.",
+      "verification": "partial",
+      "powers": [
+        "sandbox-parallel-coding-agents"
+      ],
+      "secondary": [
+        "Per instance maximum is 4 vCPU and 12 GiB memory"
+      ]
+    },
+    {
       "title": "AI Is Breaking Code Review: How Engineering Teams Survive the PR Bottleneck",
       "author": "Codacy",
       "url": "https://blog.codacy.com/ai-breaking-code-review-how-engineering-teams-survive-pr-bottleneck",
@@ -5996,6 +6531,46 @@
         "\"feature branch throughput up 59% year over year, while main branch throughput for the median team actually fell\" — CircleCI 2026 State of Software Delivery report",
         "\"main-branch throughput fell nearly 7%, and main-branch success rates dropped to 70.8%\" — CircleCI 2026",
         "\"agentic AI PRs have a pickup time 5.3x longer than unassisted PRs. AI-assisted PRs wait 2.47x longer\" — LinearB 2026 Software Engineering Benchmarks Report"
+      ]
+    },
+    {
+      "title": "Troubleshooting issues",
+      "author": "Conductor docs",
+      "url": "https://www.conductor.build/docs/troubleshooting/issues",
+      "date": "undated (fetched November 2026)",
+      "class": "practitioner",
+      "pillars": [
+        4
+      ],
+      "stat": "Parallel workspaces fail when the app uses a fixed port already in use or when multiple workspaces use the same database, cache, or external service.",
+      "proves": "Worktree-based parallel agents collide on host resources that git does not isolate.",
+      "verification": "partial",
+      "powers": [
+        "sandbox-parallel-coding-agents"
+      ],
+      "secondary": [
+        "Use $CONDUCTOR_PORT for workspace-specific ports",
+        "CONDUCTOR_PORT is the first of 10 ports assigned to a local workspace"
+      ]
+    },
+    {
+      "title": "Speed Up Your Workflow with Prebuilds",
+      "author": "containers.dev (Brigit Murtaugh, Craig Peters)",
+      "url": "https://containers.dev/guide/prebuild",
+      "date": "August 22, 2023",
+      "class": "practitioner",
+      "pillars": [
+        4
+      ],
+      "stat": "Build the dev container once with all its dependencies and rebuild only when dependencies change, instead of building it freshly on every new machine.",
+      "proves": "Environment setup can be paid once per dependency change rather than once per session.",
+      "verification": "confirmed",
+      "powers": [
+        "sandbox-parallel-coding-agents"
+      ],
+      "secondary": [
+        "Pull an already built dev container rather than building it on each machine",
+        "A devcontainer.json can be as simple as an image property"
       ]
     },
     {
@@ -6218,6 +6793,47 @@
       ]
     },
     {
+      "title": "Pricing",
+      "author": "Daytona",
+      "url": "https://www.daytona.io/pricing",
+      "date": "undated (fetched November 2026)",
+      "class": "practitioner",
+      "pillars": [
+        4
+      ],
+      "stat": "Daytona bills per second at $0.0504 per vCPU-hour and $0.0162 per GiB-hour.",
+      "proves": "Daytona's per-session cost can be computed from published per-second rates.",
+      "verification": "partial",
+      "powers": [
+        "sandbox-parallel-coding-agents"
+      ],
+      "secondary": [
+        "$200 in free compute included",
+        "Storage billed after the first 5 GiB"
+      ]
+    },
+    {
+      "title": "Limits",
+      "author": "Daytona docs",
+      "url": "https://www.daytona.io/docs/en/limits",
+      "date": "undated (fetched November 2026)",
+      "class": "practitioner",
+      "pillars": [
+        4
+      ],
+      "stat": "Daytona caps concurrency as a pooled resource quota per tier: 10 vCPU at Tier 1 and 100 vCPU at Tier 2.",
+      "proves": "Daytona concurrency is a vCPU and memory pool, not a sandbox count.",
+      "verification": "partial",
+      "powers": [
+        "sandbox-parallel-coding-agents"
+      ],
+      "secondary": [
+        "Resources are shared across all running sandboxes",
+        "Stopped, paused and archived sandboxes free reserved CPU and memory",
+        "Tier 1 memory is stated inconsistently (10 vs 20 GiB)"
+      ]
+    },
+    {
       "title": "Loop engineering: Getting started with loops",
       "author": "Delba de Oliveira, Michael Segner (Claude blog)",
       "url": "https://claude.com/blog/getting-started-with-loops",
@@ -6379,6 +6995,27 @@
       "secondary": []
     },
     {
+      "title": "Isolation layers (Docker Sandboxes)",
+      "author": "Docker Docs",
+      "url": "https://docs.docker.com/ai/sandboxes/security/isolation",
+      "date": "undated",
+      "class": "practitioner",
+      "pillars": [
+        4
+      ],
+      "stat": "Every sandbox runs inside a lightweight microVM with its own Linux kernel; credential values are never stored inside the VM and all outbound TCP passes through a host proxy.",
+      "proves": "A packaged microVM product delivers kernel isolation plus out-of-sandbox credentials and egress control.",
+      "verification": "confirmed",
+      "powers": [
+        "sandbox-parallel-coding-agents"
+      ],
+      "secondary": [
+        "The hypervisor boundary is the isolation control",
+        "Outbound UDP is disabled by default",
+        "Each sandbox VM runs its own Docker Engine"
+      ]
+    },
+    {
       "title": "2025 State of AI-assisted Software Development Report",
       "author": "DORA (Google Cloud)",
       "url": "https://dora.dev/dora-report-2025",
@@ -6397,6 +7034,47 @@
         "Google Cloud-sponsored; headline figures are self-reported perception rather than measured delivery outcomes, and the amplifier thesis is close to unfalsifiable as stated",
         "The full report is gated behind a lead-generation page and could not be read directly; the amplifier framing was verified on the public landing pages",
         "The 2025 report does not address code review; a widely repeated 2024-to-2025 reversal on delivery throughput could not be verified and is not used"
+      ]
+    },
+    {
+      "title": "Pricing",
+      "author": "E2B",
+      "url": "https://e2b.dev/pricing",
+      "date": "undated (fetched November 2026)",
+      "class": "practitioner",
+      "pillars": [
+        4
+      ],
+      "stat": "E2B bills running sandboxes per second at $0.000014 per vCPU-second and $0.0000045 per GiB-second, with 10 concurrent sandboxes on Hobby and 100 on Pro.",
+      "proves": "Per-session-hour cost and concurrency caps for a hosted Firecracker sandbox can be computed from published rates.",
+      "verification": "confirmed",
+      "powers": [
+        "sandbox-parallel-coding-agents"
+      ],
+      "secondary": [
+        "Pro concurrency expands to 600 or 1,100 with add-ons",
+        "Pro sessions run up to 24 hours"
+      ]
+    },
+    {
+      "title": "Fork sandbox",
+      "author": "E2B docs",
+      "url": "https://docs.e2b.dev/api-reference/sandboxes/fork-sandbox",
+      "date": "undated",
+      "class": "practitioner",
+      "pillars": [
+        4
+      ],
+      "stat": "One in-place memory snapshot of a running sandbox seeds up to 100 forks, which default to a 15-second time to live.",
+      "proves": "Hosted warm-snapshot fan-out exists as an API, but the TTL default and capacity errors must be handled.",
+      "verification": "partial",
+      "powers": [
+        "sandbox-parallel-coding-agents"
+      ],
+      "secondary": [
+        "Each fork succeeds or fails independently",
+        "nodeBusy and 429 rate-limit errors require retry",
+        "Says nothing about re-uniquifying clones"
       ]
     },
     {
@@ -6511,6 +7189,68 @@
         "self-improving-software-factory"
       ],
       "secondary": []
+    },
+    {
+      "title": "Firecracker Specification",
+      "author": "firecracker-microvm (GitHub)",
+      "url": "https://github.com/firecracker-microvm/firecracker/blob/main/SPECIFICATION.md",
+      "date": "undated (living doc)",
+      "class": "practitioner",
+      "pillars": [
+        4
+      ],
+      "stat": "It takes at most 125 ms from the InstanceStart API call to guest /sbin/init, measured with serial console disabled and a minimal kernel and root file system.",
+      "proves": "MicroVM boot is already fast, so session setup, not boot, is the spin-up cost to attack.",
+      "verification": "partial",
+      "powers": [
+        "sandbox-parallel-coding-agents"
+      ],
+      "secondary": [
+        "VMM memory overhead is at most 5 MiB for a 1 vCPU, 128 MiB microVM",
+        "SLOs assume an uncontended host with free CPU and RAM"
+      ]
+    },
+    {
+      "title": "Firecracker Design",
+      "author": "firecracker-microvm (GitHub)",
+      "url": "https://github.com/firecracker-microvm/firecracker/blob/main/docs/design.md",
+      "date": "undated (living doc)",
+      "class": "practitioner",
+      "pillars": [
+        4
+      ],
+      "stat": "Firecracker does not perform any network traffic filtering; all guest egress is untrusted and should be filtered at the host level.",
+      "proves": "Egress control for a microVM fleet must live on the host, outside the sandbox.",
+      "verification": "confirmed",
+      "powers": [
+        "sandbox-parallel-coding-agents"
+      ],
+      "secondary": [
+        "Steady mutation rate of 5 microVMs per host core per second for a minimal guest",
+        "Oversubscription degree is customer-controlled, factoring in workload correlation",
+        "All vCPU threads are treated as running malicious code from start"
+      ]
+    },
+    {
+      "title": "Firecracker Snapshotting",
+      "author": "firecracker-microvm (GitHub)",
+      "url": "https://github.com/firecracker-microvm/firecracker/blob/main/docs/snapshotting/snapshot-support.md",
+      "date": "undated (living doc)",
+      "class": "practitioner",
+      "pillars": [
+        4
+      ],
+      "stat": "Resuming the same snapshot more than once duplicates identifiers, random seeds, entropy and tokens, and is insecure without a mechanism that keeps unique state unique.",
+      "proves": "Multi-resume of a warm snapshot needs an explicit re-uniquify step.",
+      "verification": "confirmed",
+      "powers": [
+        "sandbox-parallel-coding-agents"
+      ],
+      "secondary": [
+        "VMGenID reseeds only the guest kernel PRNG",
+        "MAP_PRIVATE restore shares memory pages across microVMs",
+        "Diff snapshots are still in developer preview"
+      ]
     },
     {
       "title": "A deep dive into Jev, TypeSafe's System One model",
@@ -6704,6 +7444,26 @@
       ]
     },
     {
+      "title": "git-worktree Documentation",
+      "author": "git-scm.com",
+      "url": "https://git-scm.com/docs/git-worktree",
+      "date": "undated (git 2.56.0)",
+      "class": "practitioner",
+      "pillars": [
+        4
+      ],
+      "stat": "A linked worktree shares everything with the repository except per-worktree files such as HEAD and index; refs under refs/ and the repository config are shared by default.",
+      "proves": "A worktree isolates a checkout, not refs, config, or anything outside git, so it is not a sandbox.",
+      "verification": "partial",
+      "powers": [
+        "sandbox-parallel-coding-agents"
+      ],
+      "secondary": [
+        "All pseudo refs are per-worktree and all refs starting with refs/ are shared",
+        "The repository config file is shared across all worktrees by default"
+      ]
+    },
+    {
       "title": "Feature Request: Support AGENTS.md",
       "author": "GitHub (anthropics/claude-code issue 6235)",
       "url": "https://github.com/anthropics/claude-code/issues/6235",
@@ -6875,6 +7635,26 @@
       ]
     },
     {
+      "title": "Dependency caching",
+      "author": "GitHub Docs",
+      "url": "https://docs.github.com/en/actions/concepts/workflows-and-actions/dependency-caching",
+      "date": "undated",
+      "class": "practitioner",
+      "pillars": [
+        4
+      ],
+      "stat": "Poisoned caches can lead to code execution in trusted workflows, so runs from low-trust triggers get read-only access to default-branch caches.",
+      "proves": "A shared cache must be read-only for untrusted runs, with writes scoped per run.",
+      "verification": "confirmed",
+      "powers": [
+        "sandbox-parallel-coding-agents"
+      ],
+      "secondary": [
+        "Treat restored cache contents as untrusted input",
+        "A write-capable cache-mode reintroduces cache-poisoning risk"
+      ]
+    },
+    {
       "title": "Policy engine",
       "author": "Google (Gemini CLI docs)",
       "url": "https://github.com/google-gemini/gemini-cli/blob/main/docs/reference/policy-engine.md",
@@ -7013,6 +7793,48 @@
         "97.1% contain at least one quality issue",
         "More than half (56%) have unclear purpose statements",
         "augmented descriptions improved task success by 5.85 percentage points"
+      ]
+    },
+    {
+      "title": "Security Model",
+      "author": "gVisor",
+      "url": "https://gvisor.dev/docs/architecture_guide/security",
+      "date": "undated",
+      "class": "practitioner",
+      "pillars": [
+        4
+      ],
+      "stat": "gVisor relies on the host operating system and the platform for defense against hardware-based attacks.",
+      "proves": "A userspace kernel narrows the host syscall surface but does not defend against hardware side channels.",
+      "verification": "confirmed",
+      "powers": [
+        "sandbox-parallel-coding-agents"
+      ],
+      "secondary": [
+        "The Sentry makes a minimal set of host system calls",
+        "Mere use of virtualization hardware does not make a system more or less secure",
+        "A sandbox is not a substitute for a secure architecture"
+      ]
+    },
+    {
+      "title": "Performance Guide",
+      "author": "gVisor",
+      "url": "https://gvisor.dev/docs/architecture_guide/performance",
+      "date": "undated (benchmarks on Debian 9, GCE n1-standard-4)",
+      "class": "practitioner",
+      "pillars": [
+        4
+      ],
+      "stat": "Benchmarks run on the ptrace platform, which has the highest structural costs by far; runsc adds a small, mostly fixed per-sandbox memory overhead and no CPU cost.",
+      "proves": "gVisor's published overhead figures are directional for current Systrap deployments.",
+      "verification": "confirmed",
+      "powers": [
+        "sandbox-parallel-coding-agents"
+      ],
+      "secondary": [
+        "Most startup overhead is Docker itself, not runsc",
+        "VFS-heavy workloads pay the highest costs",
+        "No changes to the fundamental resource model"
       ]
     },
     {
@@ -7410,6 +8232,27 @@
       ]
     },
     {
+      "title": "Memory snapshots: Checkpoint/restore for sub-second startup",
+      "author": "Jonathon Belotti (Modal)",
+      "url": "https://modal.com/blog/mem-snapshots",
+      "date": "January 28, 2025",
+      "class": "practitioner",
+      "pillars": [
+        4
+      ],
+      "stat": "Memory snapshot restore is about 2.5x faster than a standard container startup, but state established before the snapshot is reused on every restore, so expectations of entropy may be violated.",
+      "proves": "Snapshot restore speeds startup but every restored instance inherits the same pre-snapshot state.",
+      "verification": "confirmed",
+      "powers": [
+        "sandbox-parallel-coding-agents"
+      ],
+      "secondary": [
+        "Live network connections and GPU state are not captured",
+        "Restore failures fall back to a standard container start",
+        "Snapshots are sensitive to CPU features, driver and runtime versions"
+      ]
+    },
+    {
       "title": "Company Database Deleted by AI Agent: What Security Leaders Need to Know",
       "author": "Jordyn Alger / Security Magazine",
       "url": "https://www.securitymagazine.com/articles/102278-company-database-deleted-by-ai-agent-what-security-leaders-need-to-know",
@@ -7488,6 +8331,27 @@
         "Named failures: declaring victory too early, marking features done prematurely",
         "The test-edit ban is a prompt instruction, not enforcement",
         "even a frontier coding model like Opus 4.5 running on the Claude Agent SDK in a loop across multiple context windows will fall short of building a production-quality web app if it's only given a high-level prompt"
+      ]
+    },
+    {
+      "title": "Kata Containers Architecture",
+      "author": "Kata Containers (GitHub docs)",
+      "url": "https://github.com/kata-containers/kata-containers/blob/main/docs/design/architecture/README.md",
+      "date": "undated (living doc)",
+      "class": "practitioner",
+      "pillars": [
+        4
+      ],
+      "stat": "Kata runs workloads in lightweight VMs that feel and perform like standard Linux containers, using hardware virtualization as a second layer of defence.",
+      "proves": "A Kubernetes fleet can add a per-pod kernel boundary without changing its container workflow.",
+      "verification": "confirmed",
+      "powers": [
+        "sandbox-parallel-coding-agents"
+      ],
+      "secondary": [
+        "Kata represents a Kubelet pod as a VM",
+        "RuntimeClass is the suggested way to select Kata for untrusted workloads",
+        "Firecracker is one of several pluggable hypervisors"
       ]
     },
     {
@@ -7612,6 +8476,26 @@
       ]
     },
     {
+      "title": "Pod Overhead",
+      "author": "Kubernetes documentation",
+      "url": "https://kubernetes.io/docs/concepts/scheduling-eviction/pod-overhead",
+      "date": "April 10, 2024 (last modified)",
+      "class": "practitioner",
+      "pillars": [
+        4
+      ],
+      "stat": "A Kata Containers on Firecracker RuntimeClass example uses around 120 MiB per pod for the virtual machine and guest OS.",
+      "proves": "A VM-backed kernel boundary can be selected per pod via RuntimeClass at a per-pod memory cost.",
+      "verification": "confirmed",
+      "powers": [
+        "sandbox-parallel-coding-agents"
+      ],
+      "secondary": [
+        "Pod overhead counts toward quota, scheduling and cgroup sizing",
+        "The 120Mi figure is illustrative, not a benchmark"
+      ]
+    },
+    {
       "title": "Writing a good CLAUDE.md",
       "author": "Kyle (HumanLayer)",
       "url": "https://www.humanlayer.dev/blog/writing-a-good-claude-md",
@@ -7666,13 +8550,14 @@
       "powers": [
         "agent-observability-trace-schema",
         "always-on-agents",
+        "sandbox-parallel-coding-agents",
         "loop-engineering-breaks-your-playbook"
       ],
       "secondary": [
         "Because the session log sits outside the harness, nothing in the harness needs to survive a crash; the harness is never made aware of any credentials.",
+        "Provisioning containers lazily via tool call, only when a session needs one, cut p50 time to first token roughly 60% and p95 over 90%.",
         "getEvents(), allows the brain to interrogate context by selecting positional slices of the event stream",
-        "Cited for the BEFORE state only. A full-text search confirms the article never reports an observability after-state",
-        "It names decoupling as the fix and scopes its durable event log to crash recovery and model-side context interrogation"
+        "Cited for the BEFORE state only. A full-text search confirms the article never reports an observability after-state"
       ]
     },
     {
@@ -7959,6 +8844,27 @@
       ]
     },
     {
+      "title": "Lambda Snapstart, and snapshots as a tool for system builders",
+      "author": "Marc Brooker",
+      "url": "https://www.brooker.co.za/blog/2022/11/29/snapstart.html",
+      "date": "November 29, 2022",
+      "class": "practitioner",
+      "pillars": [
+        4
+      ],
+      "stat": "Cloning one snapshot amortizes initialization across sandboxes, reducing it from O(N) to O(1) for N concurrent executions; Firecracker restores in as little as 4ms.",
+      "proves": "Warm-snapshot cloning makes setup a one-time cost rather than a per-session cost.",
+      "verification": "confirmed",
+      "powers": [
+        "sandbox-parallel-coding-agents"
+      ],
+      "secondary": [
+        "Software PRNGs create the same stream in every clone unless reseeded",
+        "Layered snapshots can cut data movement by as much as 90%",
+        "Connections must be re-established after restore"
+      ]
+    },
+    {
       "title": "How Generative and Agentic AI Shift Concern from Technical Debt to Cognitive Debt",
       "author": "Margaret-Anne Storey",
       "url": "https://margaretstorey.com/blog/2026/02/09/cognitive-debt",
@@ -8102,6 +9008,27 @@
       ]
     },
     {
+      "title": "Sandbox Network Isolation",
+      "author": "METR (Inspect Hawk user guide)",
+      "url": "https://hawk.metr.org/user-guide/sandbox-network-isolation",
+      "date": "undated",
+      "class": "practitioner",
+      "pillars": [
+        4
+      ],
+      "stat": "Task-authored services that name no RuntimeClass run under runc with no kernel boundary unless the operator sets a default; provider keys never enter a container the agent controls.",
+      "proves": "A kernel boundary is opt-in and easy to miss, and credentials stay with a trusted runner outside the sandbox.",
+      "verification": "confirmed",
+      "powers": [
+        "sandbox-parallel-coding-agents"
+      ],
+      "secondary": [
+        "Kubernetes has no default RuntimeClass; a pod must name it",
+        "Nothing stops data sent to an allowed host, such as a package-index upload",
+        "Egress is deny-by-default and IMDS is blocked"
+      ]
+    },
+    {
       "title": "We are Changing our Developer Productivity Experiment Design",
       "author": "METR (Joel Becker, Nate Rush, Tom Cunningham, David Rein, Khalid Mahamud)",
       "url": "https://metr.org/blog/2026-02-24-uplift-update",
@@ -8234,6 +9161,26 @@
       ],
       "secondary": [
         "Review Board holds weekly office hours"
+      ]
+    },
+    {
+      "title": "Pricing (Sandboxes)",
+      "author": "Modal",
+      "url": "https://modal.com/pricing",
+      "date": "undated (fetched November 2026)",
+      "class": "practitioner",
+      "pillars": [
+        4
+      ],
+      "stat": "Sandboxes bill at non-preemptible 3x list rates: $0.00003942 per physical core-second (2 vCPU) and $0.00000667 per GiB-second, with 100 containers on Starter.",
+      "proves": "Modal's per-session cost and concurrency cap can be computed from published sandbox rates.",
+      "verification": "confirmed",
+      "powers": [
+        "sandbox-parallel-coding-agents"
+      ],
+      "secondary": [
+        "Team plan allows 5,000 containers",
+        "Containers stay alive and billed for 60 seconds after last input by default"
       ]
     },
     {
@@ -9839,6 +10786,27 @@
       ]
     },
     {
+      "title": "Why MicroVMs: The Architecture Behind Docker Sandboxes",
+      "author": "Srini Sekaran, Craig Gumbley (Docker)",
+      "url": "https://www.docker.com/blog/why-microvms-the-architecture-behind-docker-sandboxes",
+      "date": "April 16, 2026",
+      "class": "practitioner",
+      "pillars": [
+        4
+      ],
+      "stat": "Docker Sandboxes run each agent session in a dedicated microVM with a private Docker daemon, on a VMM Docker built itself.",
+      "proves": "Per-session microVM isolation is available without operating your own Firecracker fleet.",
+      "verification": "partial",
+      "powers": [
+        "sandbox-parallel-coding-agents"
+      ],
+      "secondary": [
+        "Firecracker has no native support for macOS or Windows",
+        "Docker-in-Docker needs elevated privileges that undermine isolation",
+        "No numeric cold-start figure is given"
+      ]
+    },
+    {
       "title": "Distributed Periodic Scheduling with Cron",
       "author": "Štěpán Davidovič (ed. Kavita Guliani), Google SRE book",
       "url": "https://sre.google/sre-book/distributed-periodic-scheduling",
@@ -9916,6 +10884,26 @@
       "secondary": [
         "Retries carry a new signature and timestamp",
         "No ordering guarantee"
+      ]
+    },
+    {
+      "title": "The Harness",
+      "author": "SWE-bench",
+      "url": "https://www.swebench.com/SWE-bench/reference/harness",
+      "date": "undated",
+      "class": "practitioner",
+      "pillars": [
+        4
+      ],
+      "stat": "Layered base, environment and instance images cache common components while each task runs isolated; the env cache needs about 100GB versus about 2,000GB for instance-level.",
+      "proves": "Layered shared images with per-task isolation are the established pattern for many parallel evaluation environments.",
+      "verification": "confirmed",
+      "powers": [
+        "sandbox-parallel-coding-agents"
+      ],
+      "secondary": [
+        "Use fewer than min(0.75 * cpu_count, 24) workers to avoid contention",
+        "Instance-level caching halves or better the run time versus env-level"
       ]
     },
     {
