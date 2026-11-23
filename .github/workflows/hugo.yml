@@ -45,6 +45,11 @@ jobs:
         working-directory: scripts/og-gen
         run: go run . -content ../../content/blog -out ../../static/og
 
+      - name: Check diagrams are rendered
+        # mermaid fences are pre-rendered to static/diagrams/ at author time;
+        # --check needs no dependencies and fails the build on a missing SVG
+        run: node scripts/diagrams/render.mjs --check
+
       - name: Setup Pages
         id: pages
         uses: actions/configure-pages@v6

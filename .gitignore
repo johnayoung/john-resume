@@ -9,3 +9,6 @@
 
 # og-gen build binary
 /scripts/og-gen/og-gen
+
+# diagram renderer deps (author-time only)
+/scripts/diagrams/node_modules/

@@ -371,6 +371,45 @@ sup.cite a:hover{text-decoration:underline;text-decoration-thickness:1px}
 .code-panel figcaption{font-family:var(--mono);font-size:var(--label);font-weight:500;letter-spacing:var(--track);text-transform:uppercase;color:var(--code-muted);background:var(--code-bg);border-bottom:1px solid var(--secondary);padding:var(--sp-1) var(--sp-3);border-radius:var(--radius) var(--radius) 0 0}
 .code-panel .highlight,.article .code-panel .highlight{margin-top:0}
 .code-panel pre{border-radius:0 0 var(--radius) var(--radius)}
+
+/* diagram — mermaid pre-rendered to inline SVG (scripts/diagrams/render.mjs);
+   colors are Ledger tokens inside the SVG, so it follows light/dark mode */
+.diagram{margin-top:var(--sp-4);border-top:1px solid var(--rule);border-bottom:1px solid var(--hairline);padding-block:var(--sp-3) var(--sp-2)}
+.diagram figcaption{font-family:var(--mono);font-size:var(--label);font-weight:500;letter-spacing:var(--track-wide);text-transform:uppercase;color:var(--accent);margin-bottom:var(--sp-2)}
+.diagram-canvas{overflow-x:auto}
+.diagram-canvas svg{display:block;margin-inline:auto;height:auto}
+/* decision diamonds carry the accent; mermaid's own #id rules need !important to yield */
+.diagram-canvas .node polygon{stroke:var(--accent) !important}
+/* labels keep the font they were measured in at render time, only the color changes */
+.diagram-canvas .edgeLabel,.diagram-canvas .edgeLabel p{color:var(--secondary) !important}
+@media (max-width:700px){.diagram-canvas svg{min-width:34rem}}
+.diagram-text{margin-top:var(--sp-2)}
+.diagram-text summary{font-family:var(--mono);font-size:var(--label);letter-spacing:var(--track);text-transform:uppercase;color:var(--secondary);cursor:pointer}
+.diagram-text pre{margin-top:var(--sp-1)}
+
+/* decision route — ordered yes/no gates ({{< route >}} shortcode) */
+.route{margin-top:var(--sp-4);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.route-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:var(--sp-1) var(--sp-3);padding-block:var(--sp-2);border-bottom:1px solid var(--hairline)}
+.route-title{font-family:var(--mono);font-size:var(--label);font-weight:600;letter-spacing:var(--track-wide);text-transform:uppercase;color:var(--accent)}
+.route-key{font-family:var(--mono);font-size:var(--label);letter-spacing:var(--track);text-transform:uppercase;color:var(--secondary);display:inline-flex;align-items:center;gap:0.5em}
+.route-key code{text-transform:none;font-size:var(--label)}
+.route-label{font-family:var(--mono);font-size:var(--label);font-weight:600;letter-spacing:var(--track);text-transform:uppercase;color:var(--secondary);margin-right:0.6em}
+.route-start,.route-end{font-size:var(--text--1);padding-block:var(--sp-2)}
+.route-start{border-bottom:1px solid var(--hairline)}
+.article .route-gates{list-style:none;padding-left:0;margin:0;counter-reset:none}
+.route-gate{display:grid;grid-template-columns:2.25rem 1fr auto;column-gap:var(--sp-2);align-items:start;padding-block:var(--sp-2);border-bottom:1px solid var(--hairline);margin-top:0}
+.article .route-gate{margin-top:0}
+.route-n{font-family:var(--mono);font-size:var(--text--1);font-weight:600;color:var(--accent);line-height:1.5}
+.route-q{font-weight:600;font-size:var(--text-0);line-height:1.4}
+.route-yes{font-size:var(--text--1);color:var(--ink);margin-top:0.35rem}
+.route-stop{font-family:var(--mono);font-size:var(--label);font-weight:600;letter-spacing:var(--track);text-transform:uppercase;color:var(--accent);white-space:nowrap}
+.route-gate.is-stop{background:var(--leaf);box-shadow:-0.75rem 0 0 var(--leaf),0.75rem 0 0 var(--leaf)}
+.route-trace{font-family:var(--mono);font-size:var(--label);letter-spacing:var(--track);text-transform:uppercase;color:var(--secondary);display:inline-flex;align-items:center;gap:0.45em;line-height:1.5;padding-top:0.2rem}
+.route-trace.is-yes{color:var(--ink)}
+.route-dot{width:0.6rem;height:0.6rem;border-radius:50%;border:1.5px solid var(--secondary);display:inline-block;flex:none}
+.route-dot.is-yes{background:var(--accent);border-color:var(--accent)}
+.route-end{font-weight:500}
+@media (max-width:520px){.route-gate{grid-template-columns:1.75rem 1fr;row-gap:var(--sp-1)}.route-trace{grid-column:2}}
 @media (prefers-color-scheme:dark){
   .code-panel figcaption{border:1px solid var(--hairline);border-bottom:1px solid var(--secondary)}
   .code-panel pre{border:1px solid var(--hairline);border-top:0}

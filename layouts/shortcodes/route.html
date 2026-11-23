@@ -1,0 +1,49 @@
+{{- /*
+  Decision route: an ordered sequence of yes/no gates where every "yes" adds a
+  control and the walk continues to the next gate (a "stop" gate ends it early).
+  Use this for straight-line gate sequences; use a ```mermaid fence only when a
+  decision genuinely branches into different paths.
+
+  Usage (inner is YAML):
+
+    {{< route title="The Six-Question Route" trace="dep-upgrade" >}}
+    start: Time setup per session.
+    gates:
+      - q: Setup dominates time to first action?
+        "yes": Defer provisioning until a session needs a sandbox.
+        path: "yes"
+      - q: Trusted sessions on one machine?
+        "yes": Worktree per session plus a prebuilt devcontainer image.
+        stop: true
+        path: "no"
+    end: Price per session-hour at your real concurrency.
+    {{< /route >}}
+
+  `trace` names a worked example; each gate's `path` ("yes"/"no") marks the
+  answer that example takes. Text fields accept inline markdown.
+*/ -}}
+{{- $d := transform.Unmarshal (dict "format" "yaml") .Inner -}}
+{{- $trace := .Get "trace" -}}
+<figure class="route">
+  <figcaption class="route-head">
+    <span class="route-title">{{ .Get "title" }}</span>
+    {{- with $trace }}<span class="route-key"><span class="route-dot is-yes" aria-hidden="true"></span><code>{{ . }}</code> path</span>{{ end }}
+  </figcaption>
+  {{- with $d.start }}<p class="route-start"><span class="route-label">Start</span> {{ . | markdownify }}</p>{{ end }}
+  <ol class="route-gates">
+    {{- range $i, $g := $d.gates }}
+    {{- $path := index $g "path" }}
+    <li class="route-gate{{ if $g.stop }} is-stop{{ end }}">
+      <span class="route-n" aria-hidden="true">{{ add $i 1 }}</span>
+      <div class="route-body">
+        <p class="route-q">{{ $g.q | markdownify }}</p>
+        <p class="route-yes"><span class="route-label">Yes</span> {{ index $g "yes" | markdownify }}{{ if $g.stop }} <span class="route-stop">The walk ends here.</span>{{ end }}</p>
+      </div>
+      {{- if and $trace $path }}
+      <span class="route-trace{{ if eq $path "yes" }} is-yes{{ end }}"><span class="route-dot{{ if eq $path "yes" }} is-yes{{ end }}" aria-hidden="true"></span><span class="visually-hidden">{{ $trace }}: </span>{{ $path }}</span>
+      {{- end }}
+    </li>
+    {{- end }}
+  </ol>
+  {{- with $d.end }}<p class="route-end"><span class="route-label">Then</span> {{ . | markdownify }}</p>{{ end }}
+</figure>

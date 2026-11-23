@@ -3,7 +3,30 @@
   system's labeled code panel; untitled fences render as a plain highlight.
 
     ```bash {title="The Ralph Loop"}
+
+  Mermaid fences render as an inline SVG diagram, pre-rendered at author time
+  by scripts/diagrams/render.mjs and looked up by content hash. The SVG uses the
+  Ledger color tokens, so it follows light/dark mode. A fence that has not been
+  rendered yet falls back to a labeled "Diagram source" panel, never raw code.
+
+    ```mermaid {title="The sizing flowchart"}
 */ -}}
+{{- if eq .Type "mermaid" -}}
+{{- $svg := printf "static/diagrams/%s.svg" (substr (md5 .Inner) 0 12) -}}
+{{- if fileExists $svg -}}
+<figure class="diagram"{{ with .Attributes.title }} aria-label="{{ . }}"{{ end }}>
+  {{ with .Attributes.title }}<figcaption>{{ . }}</figcaption>{{ end }}
+  <div class="diagram-canvas">{{ readFile $svg | safeHTML }}</div>
+  <details class="diagram-text"><summary>Diagram as text</summary><pre><code>{{ .Inner }}</code></pre></details>
+</figure>
+{{- else -}}
+{{- warnf "diagram not rendered: %s (run node scripts/diagrams/render.mjs)" .Position -}}
+<figure class="code-panel">
+  <figcaption>{{ with .Attributes.title }}{{ . }}: {{ end }}Diagram source</figcaption>
+  <pre><code>{{ .Inner }}</code></pre>
+</figure>
+{{- end -}}
+{{- else -}}
 {{- $result := transform.HighlightCodeBlock . -}}
 {{- with .Attributes.title -}}
 <figure class="code-panel">
@@ -12,4 +35,5 @@
 </figure>
 {{- else -}}
 {{ $result.Wrapped }}
+{{- end -}}
 {{- end -}}

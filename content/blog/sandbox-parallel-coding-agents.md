@@ -380,27 +380,30 @@ So price by workload. An unattended batch like `dep-upgrade` is mostly active: p
 
 Ask the questions in this order. Only the worktree rung ends the walk early. Every other yes adds a control and moves you to the next question.
 
-```mermaid
-flowchart TD
-    A[Time setup per session] --> B{Setup dominates time to first action?}
-    B -- yes --> B1[Defer provisioning until a session needs a sandbox]
-    B -- no --> C
-    B1 --> C{Trusted sessions on one machine?}
-    C -- yes --> C1[Worktree per session plus a prebuilt devcontainer image. Stop.]
-    C -- no --> D{Unattended or untrusted input?}
-    D -- yes --> D1[Per-session kernel. Audit pin, default runtime, egress default]
-    D -- no --> E
-    D1 --> E{Setup still over budget at your session count?}
-    E -- yes --> E1[Warm snapshot, fork, re-mint identity in the run hook]
-    E -- no --> F
-    E1 --> F{Sessions share dependencies?}
-    F -- yes --> F1[Read-only shared layer plus private writable layer per session]
-    F -- no --> G
-    F1 --> G{Sessions need credentials or network?}
-    G -- yes --> G1[Proxy outside the sandbox, egress denied by default]
-    G -- no --> H
-    G1 --> H[Price per session-hour at your real concurrency]
-```
+{{< route title="The Six-Question Route" trace="dep-upgrade" >}}
+start: Time setup per session.
+gates:
+  - q: Setup dominates time to first action?
+    "yes": Defer provisioning until a session needs a sandbox.
+    path: "yes"
+  - q: Trusted sessions on one machine?
+    "yes": Worktree per session plus a prebuilt devcontainer image.
+    stop: true
+    path: "no"
+  - q: Unattended or untrusted input?
+    "yes": Per-session kernel. Audit pin, default runtime, egress default.
+    path: "yes"
+  - q: Setup still over budget at your session count?
+    "yes": Warm snapshot, fork, re-mint identity in the run hook.
+    path: "yes"
+  - q: Sessions share dependencies?
+    "yes": Read-only shared layer plus private writable layer per session.
+    path: "yes"
+  - q: Sessions need credentials or network?
+    "yes": Proxy outside the sandbox, egress denied by default.
+    path: "yes"
+end: Price per session-hour at your real concurrency.
+{{< /route >}}
 
 `dep-upgrade` hits every rung except the worktree one. It gets deferred provisioning and a per-session kernel with an audited pin. It gets one warm snapshot, with identity re-minted in `/run`. Its store is read-only, with a private overlay per session. Its GitHub token sits in a proxy behind default-deny egress. Priced at 50 concurrent sessions, the provider is picked by the concurrency ceiling, not the hourly rate.
 
