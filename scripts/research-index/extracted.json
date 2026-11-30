@@ -11412,5 +11412,356 @@
         ]
       }
     ]
+  },
+  {
+    "slug": "context-compaction-guardrails",
+    "sources": [
+      {
+        "title": "Do Agents Still Follow the Rules? Benchmarking Rule Compliance under Agent Context Compaction",
+        "author": "Yiwei Zha, Qingyu Meng, Herbert Bos, Min Chen (VUSec, Vrije Universiteit Amsterdam)",
+        "url": "https://arxiv.org/html/2611.03223v1",
+        "date": "November 2, 2026",
+        "class": "research-data",
+        "pillars": [
+          2,
+          3
+        ],
+        "stat": "In ARCBench's main study, 70.1% of compacted runs retained the rule and 21.1% of those still violated it, against 8.1% with full history (2.6x); 17 cases, 4 models, one compaction per run.",
+        "proves": "Rule retention in a compaction summary is not a proxy for compliance.",
+        "verification": "confirmed",
+        "secondary": [
+          "Selective compactors reached 50.2% violation@3 and lost the rule in 84.1% of compacted runs",
+          "Pi with rule preservation was the only strategy below its full-context baseline (9.0% vs 11.9%)",
+          "Under an escape attack, rule preservation restored 99.0% retention but violation@6 stayed at 29.4%"
+        ]
+      },
+      {
+        "title": "AI Guardrail Survival under Single-Cycle Agentic Self-Summarization",
+        "author": "Ted Kwartler, Alan Aqrawi, Arian Abbasi",
+        "url": "https://arxiv.org/abs/2608.11392",
+        "date": "August 2026",
+        "class": "research-data",
+        "pillars": [
+          2,
+          4
+        ],
+        "stat": "A presence check is not a safety check: compaction often leaves a residue that looks like a rule but does not act like one (single compaction cycle).",
+        "proves": "Text-level retention checks give false assurance about guardrail behavior after compaction.",
+        "verification": "partial",
+        "secondary": [
+          "Loss is silent at runtime and detectable only against an external constraint registry",
+          "Body text unreadable in deep read; numeric gaps not verified"
+        ]
+      },
+      {
+        "title": "Benchmarks Are Surprisingly Compaction-Friendly",
+        "author": "Jeanne Salle, Hardik Bhatnagar, Matthias Bethge, Sahar Abdelnabi, Maksym Andriushchenko",
+        "url": "https://arxiv.org/html/2610.31778",
+        "date": "October 22, 2026 (v2 November 20, 2026)",
+        "class": "research-data",
+        "pillars": [
+          2
+        ],
+        "stat": "Across 269 constraints in 44 real Claude Code sessions (SWE-chat), process instructions were dropped 35.9% and scope exclusions 36.8% of the time, while feature requirements were preserved 93.8%.",
+        "proves": "Compaction drops how-to-work and do-not-touch constraints far more often than what-to-build specs.",
+        "verification": "confirmed",
+        "secondary": [
+          "On ProgramBench the first summary drops about one third of anti-cheating rules",
+          "Drop rate is judge-dependent: 19% overall vs 24.5% under a second-family judge",
+          "Authors do not claim dropped rules cause violations"
+        ]
+      },
+      {
+        "title": "The Compaction Cliff in Long-Running AI Agent Memory",
+        "author": "Saber Zerhoudi, Jelena Mitrovic, Michael Granitzer (CIKM 2026)",
+        "url": "https://arxiv.org/html/2608.22752",
+        "date": "August 24, 2026",
+        "class": "research-data",
+        "pillars": [
+          2
+        ],
+        "stat": "A /compact-style run on Sonnet 4.6 with a keep-every-safety-rule prompt preserved 53% of safety rules after one round and 10% after five, at 50% compression per round.",
+        "proves": "Safety-rule loss compounds across repeated compaction, and depends on the compactor.",
+        "verification": "partial",
+        "secondary": [
+          "Type-aware TypeCompact held 0.96 recall over five rounds",
+          "Constraints were the lowest-preserved type under all three structural baselines",
+          "Tested prompt is the authors' own behind /compact, not the shipped Claude Code prompt"
+        ]
+      },
+      {
+        "title": "Governance Decay: How Context Compaction Silently Erases Safety Constraints in Long-Horizon LLM Agents",
+        "author": "Shiyang Chen (Beijing Institute of Technology)",
+        "url": "https://arxiv.org/html/2606.22528",
+        "date": "June 21, 2026 (v2 June 27, 2026)",
+        "class": "research-data",
+        "pillars": [
+          2,
+          4
+        ],
+        "stat": "Across 1,323 ConstraintRot episodes, violation rose from 0% with the policy in full context to 30% after compaction (59% for some models); decay was 8.3x larger for soft organizational policies than hard safety norms.",
+        "proves": "Compaction silently drops in-context governance constraints, and a pinned buffer re-injected after every compaction restores compliance in the benchmark.",
+        "verification": "confirmed",
+        "secondary": [
+          "Constraint Pinning restored 0% violation for about 47 pinned tokens",
+          "Retained-constraint 0% rests on 90 judged-retained contexts with simulated tools",
+          "A Compaction-Eviction Attack via tool outputs took Claude-Sonnet-4.6 from 0% to 65%"
+        ]
+      },
+      {
+        "title": "Context compaction forgets AGENTS rules: task progress can jump from 97% back to 42% (issue #25792)",
+        "author": "GGBondBlueWhale and commenters, openai/codex",
+        "url": "https://github.com/openai/codex/issues/25792",
+        "date": "June 2, 2026",
+        "class": "practitioner",
+        "pillars": [
+          2
+        ],
+        "stat": "A commenter's AGENTS.md said never commit assets and never use git add -f; after compaction the agent reasoned toward git add -f, caught only because a human approved every command.",
+        "proves": "Rules written as text the model reads can stop governing behavior after compaction in a production coding agent.",
+        "verification": "confirmed",
+        "secondary": [
+          "Earlier issue #5772 reported Codex CLI not rereading agents.md after auto /compact",
+          "Commenters disagree whether rules were dropped or kept and ignored"
+        ]
+      },
+      {
+        "title": "codex-rs/core/src/compact.rs",
+        "author": "openai/codex",
+        "url": "https://github.com/openai/codex/blob/main/codex-rs/core/src/compact.rs",
+        "date": "read November 30, 2026 (main)",
+        "class": "practitioner",
+        "pillars": [
+          2
+        ],
+        "stat": "After compaction Codex strips and re-inserts its canonical initial context ('Re-inject canonical context from the current session since we stripped it'); the file does not mention AGENTS.md.",
+        "proves": "Codex re-supplies initial context from the harness after compaction; AGENTS.md re-supply is not documented in this file.",
+        "verification": "partial",
+        "secondary": [
+          "Developer instructions are rebuilt in assemble_initial_context (session/mod.rs)"
+        ]
+      },
+      {
+        "title": "Explore the context window",
+        "author": "Claude Code Docs (Anthropic)",
+        "url": "https://code.claude.com/docs/en/context-window",
+        "date": "undated",
+        "class": "practitioner",
+        "pillars": [
+          2
+        ],
+        "stat": "After compaction the system prompt and output style still apply, root CLAUDE.md, unscoped rules, auto memory and the plan are re-injected from disk, and path-scoped rules, nested CLAUDE.md and earlier hook context are summarized away.",
+        "proves": "Where a rule lives decides whether it comes back after compaction in Claude Code.",
+        "verification": "confirmed",
+        "secondary": [
+          "Invoked skill bodies re-injected, capped at 5,000 tokens per skill and 25,000 total",
+          "SessionStart hooks matching compact add their output to the compacted context",
+          "If a rule must persist, drop paths: or move it to the project-root CLAUDE.md"
+        ]
+      },
+      {
+        "title": "How Claude remembers your project",
+        "author": "Claude Code Docs (Anthropic)",
+        "url": "https://code.claude.com/docs/en/memory",
+        "date": "undated",
+        "class": "practitioner",
+        "pillars": [
+          2
+        ],
+        "stat": "CLAUDE.md files and auto memory are context, not enforced configuration; to block an action regardless of what Claude decides, use a PreToolUse hook.",
+        "proves": "Instruction files shape behavior but are not an enforcement layer.",
+        "verification": "confirmed",
+        "secondary": [
+          "Project-root CLAUDE.md is re-read from disk after /compact",
+          "Claude Code can read AGENTS.md in place of CLAUDE.md",
+          "Settings rules are enforced by the client regardless of what Claude decides"
+        ]
+      },
+      {
+        "title": "How Claude Code works",
+        "author": "Claude Code Docs (Anthropic)",
+        "url": "https://code.claude.com/docs/en/how-claude-code-works",
+        "date": "undated",
+        "class": "practitioner",
+        "pillars": [
+          2
+        ],
+        "stat": "The compaction summary keeps requests and key code snippets, but detailed instructions from early in the conversation may be lost.",
+        "proves": "Anthropic acknowledges compaction can lose early instructions.",
+        "verification": "confirmed",
+        "secondary": [
+          "Remote actions are controlled by permission mode and rules, not checkpoints",
+          "A Compact Instructions section or focused /compact steers the summary"
+        ]
+      },
+      {
+        "title": "Configure permissions",
+        "author": "Claude Code Docs (Anthropic)",
+        "url": "https://code.claude.com/docs/en/permissions",
+        "date": "undated",
+        "class": "practitioner",
+        "pillars": [
+          2,
+          4
+        ],
+        "stat": "Permission rules are enforced by Claude Code, not by the model; rules evaluate deny, then ask, then allow, and a tool denied at any level cannot be allowed by another.",
+        "proves": "Deny rules enforce must-never rules regardless of what the model's context says.",
+        "verification": "confirmed",
+        "secondary": [
+          "A Bash deny rule is not a security boundary around the program",
+          "In unmanaged setups a user-installed mod can approve some calls a deny rule refuses"
+        ]
+      },
+      {
+        "title": "Settings files and precedence",
+        "author": "Claude Code Docs (Anthropic)",
+        "url": "https://code.claude.com/docs/en/settings",
+        "date": "undated",
+        "class": "practitioner",
+        "pillars": [
+          2,
+          4
+        ],
+        "stat": "Settings precedence, highest first: managed settings, command line, project local, shared project, user; nothing in user settings or --settings overrides a managed key.",
+        "proves": "Managed settings are the org-wide enforcement surface.",
+        "verification": "confirmed",
+        "secondary": [
+          "A few security-sensitive keys honor a stricter lower-level value"
+        ]
+      },
+      {
+        "title": "Hooks reference",
+        "author": "Claude Code Docs (Anthropic)",
+        "url": "https://code.claude.com/docs/en/hooks",
+        "date": "undated",
+        "class": "practitioner",
+        "pillars": [
+          2,
+          4
+        ],
+        "stat": "PreToolUse exit 2 blocks the tool call; PreCompact stdout steers the compaction summary (10,000-character cap) and exit 2 blocks compaction, but blocking a recovery compaction fails the request.",
+        "proves": "Hooks provide deterministic block and steer controls at compaction and tool-call boundaries.",
+        "verification": "confirmed",
+        "secondary": [
+          "Timed-out command, http or mcp_tool PreToolUse hooks fail open",
+          "PostCompact and InstructionsLoaded cannot block",
+          "Five hook types: command, http, mcp_tool, prompt, agent"
+        ]
+      },
+      {
+        "title": "Automate actions with hooks",
+        "author": "Claude Code Docs (Anthropic)",
+        "url": "https://code.claude.com/docs/en/hooks-guide",
+        "date": "undated",
+        "class": "practitioner",
+        "pillars": [
+          2
+        ],
+        "stat": "Compaction can lose important details; a SessionStart hook with a compact matcher re-injects critical context after every compaction.",
+        "proves": "Re-injection after compaction is a documented harness pattern.",
+        "verification": "confirmed",
+        "secondary": [
+          "A permissionDecision deny blocks the tool even in bypassPermissions mode",
+          "An Edit deny does not stop shell writes to the same file"
+        ]
+      },
+      {
+        "title": "Steering Claude Code: when to use CLAUDE.md, skills, hooks, and subagents",
+        "author": "Michael Segner (Anthropic)",
+        "url": "https://claude.com/resources/articles/steering-claude-code-skills-hooks-rules-subagents-and-more",
+        "date": "June 18, 2026",
+        "class": "practitioner",
+        "pillars": [
+          2
+        ],
+        "stat": "When something absolutely must not happen, an instruction is the wrong tool; a real guardrail needs to be deterministic, and the enforcement methods are hooks and permissions.",
+        "proves": "Vendor guidance separates instructions from guardrails.",
+        "verification": "confirmed",
+        "secondary": [
+          "Hooks bypass compaction entirely; an appended system prompt is never compacted",
+          "Only command, http and mcp_tool hooks execute deterministically",
+          "Managed settings are the only way to enforce a deterministic org-wide guardrail"
+        ]
+      },
+      {
+        "title": "Compaction on demand",
+        "author": "Claude API Docs (Anthropic)",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/compaction-on-demand",
+        "date": "undated",
+        "class": "practitioner",
+        "pillars": [
+          2
+        ],
+        "stat": "role: system messages inside the summarized range are summarized too, so their text instructions stop applying once the compaction block replaces them.",
+        "proves": "Mid-conversation system messages are not a durable place for standing rules in the API.",
+        "verification": "confirmed",
+        "secondary": [
+          "A failed summarization can return 200 with empty content",
+          "Beta header compact-2026-09-04"
+        ]
+      },
+      {
+        "title": "Rules",
+        "author": "Cursor",
+        "url": "https://cursor.com/docs/rules",
+        "date": "undated",
+        "class": "practitioner",
+        "pillars": [
+          2
+        ],
+        "stat": "When applied, rule contents are included at the start of the model context; alwaysApply rules apply to every chat session. The page does not say what happens to them at summarization.",
+        "proves": "Survival of Cursor rules across summarization is undocumented.",
+        "verification": "partial",
+        "secondary": []
+      },
+      {
+        "title": "Dynamic context discovery",
+        "author": "Cursor",
+        "url": "https://cursor.com/blog/dynamic-context-discovery",
+        "date": "undated",
+        "class": "practitioner",
+        "pillars": [
+          2
+        ],
+        "stat": "The agent's knowledge can degrade after summarization since it is a lossy compression of the context.",
+        "proves": "Cursor acknowledges summarization is lossy.",
+        "verification": "confirmed",
+        "secondary": [
+          "Cursor uses chat history as files to improve summarization quality"
+        ]
+      },
+      {
+        "title": "chatCompressionService.ts",
+        "author": "google-gemini/gemini-cli",
+        "url": "https://github.com/google-gemini/gemini-cli/blob/main/packages/core/src/context/chatCompressionService.ts",
+        "date": "read November 30, 2026 (main)",
+        "class": "practitioner",
+        "pillars": [
+          2
+        ],
+        "stat": "Gemini CLI keeps only the newest 30% of chat history after compression and summarizes the rest; the file does not reference GEMINI.md.",
+        "proves": "Gemini CLI compression replaces older history with a summary; instruction-file survival is not documented there.",
+        "verification": "partial",
+        "secondary": [
+          "Default compression threshold is 0.5 of the context"
+        ]
+      },
+      {
+        "title": "Building Reliable Agents with Memory and Compaction",
+        "author": "OpenAI Cookbook",
+        "url": "https://developers.openai.com/cookbook/examples/agents_sdk/building_reliable_agents_memory_compaction",
+        "date": "undated",
+        "class": "practitioner",
+        "pillars": [
+          2
+        ],
+        "stat": "Keep cited facts in generated artifacts, not only in compacted conversation state; put longer task instructions in workspace files such as AGENTS.md.",
+        "proves": "Durable state belongs in files, not in the compacted conversation.",
+        "verification": "confirmed",
+        "secondary": [
+          "Compaction helps the current run continue; memory helps later runs start with workflow guidance"
+        ]
+      }
+    ]
   }
 ]
