@@ -11763,5 +11763,422 @@
         ]
       }
     ]
+  },
+  {
+    "slug": "agentic-sdlc",
+    "sources": [
+      {
+        "title": "Writing Code vs. Shipping Code: Productivity Effects Across Generations of AI Coding Tools",
+        "author": "Mert Demirer, Leon Musolff, Liyuan Yang (NBER Working Paper 35275)",
+        "url": "https://www.nber.org/papers/w35275",
+        "date": "May 2026, revised September 2026",
+        "class": "research-data",
+        "pillars": [
+          5,
+          6
+        ],
+        "stat": "Across 500,000+ GitHub developers, autonomous coding agents raised commits by a cumulative 240%, projects 80% and releases 30%; elasticity of substitution between AI and human effort 0.23.",
+        "proves": "Agent gains attenuate sharply between writing code and shipping it; the binding constraint shifts to reviewing, integrating and distributing.",
+        "verification": "confirmed",
+        "secondary": [
+          "Table 6 single-generation chain: Claude Code commits +295.5%, releases +39.4%; sync agents lines +958%, PRs +86%, releases +19.8%",
+          "Four app marketplaces: sharp rise in new apps, no increase in total usage",
+          "Unreviewed working paper; weak-link reading is the authors' 'consistent with'; async release effect not measured"
+        ]
+      },
+      {
+        "title": "The AI Productivity Paradox Research Report",
+        "author": "Faros AI (Faros Research)",
+        "url": "https://www.faros.ai/blog/ai-software-engineering",
+        "date": "2025",
+        "class": "research-data",
+        "pillars": [
+          5,
+          4
+        ],
+        "stat": "Developers on high-AI-adoption teams merge 98% more PRs while PR review time rises 91% and average PR size 154%; no significant correlation with company-level improvement.",
+        "proves": "Review is where team-level agent gains stall before they reach the organization.",
+        "verification": "confirmed",
+        "secondary": [
+          "Bugs per developer up 9%",
+          "Vendor telemetry; correlational"
+        ]
+      },
+      {
+        "title": "The AI Acceleration Whiplash: Key Takeaways",
+        "author": "Faros AI (Faros Research)",
+        "url": "https://www.faros.ai/blog/ai-acceleration-whiplash-takeaways",
+        "date": "April 12, 2026",
+        "class": "research-data",
+        "pillars": [
+          5,
+          4
+        ],
+        "stat": "Moving from low to high AI adoption: median time in review up 441.5%, PRs merged with no review up 31.3%, incidents-to-PR ratio up 242.7%.",
+        "proves": "The review bottleneck deepened in 2026 and unreviewed merges carry incidents to the release gate.",
+        "verification": "confirmed",
+        "secondary": [
+          "PR merge rate per developer up 16.2%",
+          "22,000 developers across 4,000+ teams; vendor telemetry"
+        ]
+      },
+      {
+        "title": "State of AI Impact in Engineering: Q3 Report",
+        "author": "DX",
+        "url": "https://getdx.com/report/state-of-ai-impact-in-engineering-q3-report/",
+        "date": "Data July to September 2026",
+        "class": "research-data",
+        "pillars": [
+          5
+        ],
+        "stat": "Organizations with high AI code generation wait 105% longer for a first review than those with low levels.",
+        "proves": "Review queues saturate as AI authoring capacity outpaces review capacity, confirmed by a second vendor.",
+        "verification": "confirmed",
+        "secondary": [
+          "500+ R&D organizations",
+          "PR-size figure seen only in search snippets; not cited"
+        ]
+      },
+      {
+        "title": "Many SWE-bench-Passing PRs Would Not Be Merged into Main",
+        "author": "Parker Whitfill, Cheryl Wu, Joel Becker, Nate Rush (METR)",
+        "url": "https://metr.org/notes/2026-03-10-many-swe-bench-passing-prs-would-not-be-merged-into-main/",
+        "date": "March 10, 2026",
+        "class": "research-data",
+        "pillars": [
+          3,
+          1
+        ],
+        "stat": "Roughly half of test-passing SWE-bench Verified agent PRs would not be merged by maintainers; grader runs ~24 points above maintainer decisions; Sonnet 4.5 horizon ~50 min by grader vs ~8 min by maintainers.",
+        "proves": "Test-passing is not merge-ready; benchmark horizons overstate the mergeable horizon.",
+        "verification": "confirmed",
+        "secondary": [
+          "One attempt, no feedback iteration; 3 repos, ~17-line patches",
+          "50 vs 8 minute figure is one model, extrapolated in Appendix A9",
+          "METR says this is not a capability limit"
+        ]
+      },
+      {
+        "title": "Research Update: Algorithmic vs. Holistic Evaluation",
+        "author": "David Rein (METR)",
+        "url": "https://metr.org/blog/2025-08-12-research-update-towards-reconciling-slowdown-with-time-horizons/",
+        "date": "August 12, 2025",
+        "class": "research-data",
+        "pillars": [
+          3
+        ],
+        "stat": "Claude 3.7 Sonnet passed maintainer tests 38% of the time on 18 real tasks, yet none of 15 manually reviewed PRs were mergeable as-is; ~42 minutes of human fixing each.",
+        "proves": "Maintainer-test success overstates real mergeability.",
+        "verification": "confirmed",
+        "secondary": [
+          "Failures cluster in test coverage, documentation, linting, code quality",
+          "Reviewed-subset test pass was 27%; 42 min is a reviewer estimate on an early-2025 model"
+        ]
+      },
+      {
+        "title": "Time Horizon 1.1",
+        "author": "METR",
+        "url": "https://metr.org/blog/2026-01-29-time-horizon-1-1/",
+        "date": "January 29, 2026",
+        "class": "research-data",
+        "pillars": [
+          3,
+          6
+        ],
+        "stat": "Claude Opus 4.5 reaches a 320-minute 50% time horizon; doubling time since 2024 is 89 days under TH1.1 (long-run trend about 7 months).",
+        "proves": "Benchmark capability units move fast, which is why planning needs a measured merge-ready unit instead.",
+        "verification": "confirmed",
+        "secondary": [
+          "Says nothing about merge-readiness",
+          "Supersedes the March 2025 long-tasks doubling estimate"
+        ]
+      },
+      {
+        "title": "Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity",
+        "author": "Joel Becker, Nate Rush, Elizabeth Barnes, David Rein (METR)",
+        "url": "https://arxiv.org/abs/2507.09089",
+        "date": "July 2025",
+        "class": "research-data",
+        "pillars": [
+          3,
+          5
+        ],
+        "stat": "Developers forecast a 24% speedup, believed afterward they got 20%, and were measured 19% slower (16 developers, 246 tasks).",
+        "proves": "Self-reported speedups cannot set planning baselines.",
+        "verification": "confirmed",
+        "secondary": [
+          "Early-2025 tools (Cursor, Claude 3.5/3.7) on large familiar repos"
+        ]
+      },
+      {
+        "title": "How AI is transforming work at Anthropic",
+        "author": "Anthropic Societal Impacts (Saffron Huang, Bryan Seethor, Esin Durmus, Kunal Handa, Miles McCain, Michael Stern, Deep Ganguli)",
+        "url": "https://www.anthropic.com/research/how-ai-is-transforming-work-at-anthropic",
+        "date": "2025",
+        "class": "research-data",
+        "pillars": [
+          5
+        ],
+        "stat": "Design/planning share of Claude Code transcripts rose from 1.0% to 9.9%; most staff can fully delegate only 0-20% of work; one engineer reports a shift '70%+ to being a code reviewer/reviser'.",
+        "proves": "Human work moves toward planning and review as agents take implementation.",
+        "verification": "confirmed",
+        "secondary": [
+          "Shares are relative shares of transcripts",
+          "Max consecutive tool calls 9.8 to 21.2; human turns 6.2 to 4.1",
+          "Vendor studying itself; productivity self-reported"
+        ]
+      },
+      {
+        "title": "The State of Agentic Engineering 2026",
+        "author": "Easy Agile (Teagan Harbridge)",
+        "url": "https://www.easyagile.com/blog/state-of-agentic-engineering-2026",
+        "date": "2026",
+        "class": "practitioner",
+        "pillars": [
+          5
+        ],
+        "stat": "A quarter of 52 surveyed teams say story points matter less or were dropped; only 10% changed sprint cadence.",
+        "proves": "Weak signal that estimation practice is shifting under agents.",
+        "verification": "confirmed",
+        "secondary": [
+          "Vendor survey, self-reported, small sample"
+        ]
+      },
+      {
+        "title": "Spec-Driven Development as Prescribed and as Practiced",
+        "author": "Shyam Agarwal, Anmol Singhal, Andrew Macvean, Bogdan Vasilescu, Travis Breaux",
+        "url": "https://arxiv.org/abs/2608.25202",
+        "date": "2026",
+        "class": "research-data",
+        "pillars": [
+          1,
+          5
+        ],
+        "stat": "Practitioners used SDD selectively and commonly skipped it for small tasks, bugs and one-off scripts; about 82% of specs describe new features.",
+        "proves": "Spec ceremony is already scaled to task size in practice.",
+        "verification": "confirmed",
+        "secondary": [
+          "21 interviews plus SpecMine corpus (470,795 spec files, 73,030 repos)",
+          "Reliability gains and planning/review costs are self-reported",
+          "81.5% single-commit figure is retention, not decay; not used"
+        ]
+      },
+      {
+        "title": "Announcing the 2025 DORA Report: State of AI-Assisted Software Development",
+        "author": "Nathen Harvey, Derek DeBellis (DORA, Google Cloud)",
+        "url": "https://cloud.google.com/blog/products/ai-machine-learning/announcing-the-2025-dora-report",
+        "date": "2025",
+        "class": "research-data",
+        "pillars": [
+          4,
+          5
+        ],
+        "stat": "AI adoption now has a positive relationship with delivery throughput and a continued negative relationship with delivery stability.",
+        "proves": "AI accelerates development but exposes weaknesses downstream; it amplifies what a team already is.",
+        "verification": "confirmed",
+        "secondary": [
+          "Survey of nearly 5,000 professionals; correlational",
+          "Never mentions release gates; gate design is the author's inference"
+        ]
+      },
+      {
+        "title": "2025 DORA AI Capabilities Model",
+        "author": "DORA (Google Cloud)",
+        "url": "https://services.google.com/fh/files/misc/2025_dora_ai_capabilities_model.pdf",
+        "date": "2025",
+        "class": "research-data",
+        "pillars": [
+          4
+        ],
+        "stat": "AI-assisted coding is associated with increased software delivery instability; strong version control practices are the essential safety net.",
+        "proves": "Rollback, small batches and platform guardrails are the release-gate controls for AI-generated change.",
+        "verification": "partial",
+        "secondary": [
+          "Quotes verified verbatim at outline deep read; PDF text not re-extractable during polish",
+          "Uses 'instability', not 'change failure rate'"
+        ]
+      },
+      {
+        "title": "Highlights from the 10th DORA report",
+        "author": "Nathen Harvey, Derek DeBellis (DORA, Google Cloud)",
+        "url": "https://cloud.google.com/blog/products/devops-sre/announcing-the-2024-dora-report",
+        "date": "2024",
+        "class": "research-data",
+        "pillars": [
+          4,
+          5
+        ],
+        "stat": "As AI adoption rose, delivery throughput fell an estimated 1.5% and stability 7.2%, even as documentation, code quality and review speed improved.",
+        "proves": "Improving the development process does not improve delivery without small batches and robust testing.",
+        "verification": "confirmed",
+        "secondary": [
+          "The 25% adoption figure ties to the gains, not to the throughput and stability drops"
+        ]
+      },
+      {
+        "title": "AI-Generated Code: A Double-Edged Sword for Developers",
+        "author": "Veracode",
+        "url": "https://www.veracode.com/blog/ai-generated-code-security-risks/",
+        "date": "2025",
+        "class": "research-data",
+        "pillars": [
+          4
+        ],
+        "stat": "Across 80 coding tasks in four languages, only 55% of AI-generated code was secure; newer and larger models did no better.",
+        "proves": "Agent output brings a security-flaw load to the release gate.",
+        "verification": "confirmed",
+        "secondary": [
+          "Benchmark on context-free functions, not a production defect rate",
+          "Vendor sells the scanner used"
+        ]
+      },
+      {
+        "title": "Speed at the Cost of Quality: How Cursor AI Increases Short-Term Velocity and Long-Term Complexity in Open-Source Projects",
+        "author": "Hao He, Courtney Miller, Shyam Agarwal, Christian Kästner, Bogdan Vasilescu (CMU, MSR '26)",
+        "url": "https://arxiv.org/abs/2511.04427",
+        "date": "November 2025",
+        "class": "research-data",
+        "pillars": [
+          4,
+          5
+        ],
+        "stat": "Velocity gain significant only in the first two months after Cursor adoption; static analysis warnings up 30.3% and code complexity up 41.6%, persisting; complexity later reduces velocity.",
+        "proves": "Maintenance needs a scheduled budget for agent-induced complexity.",
+        "verification": "confirmed",
+        "secondary": [
+          "806 open-source repos, difference-in-differences",
+          "Quality effects are estimator-dependent; one alternative estimator does not reproduce them"
+        ]
+      },
+      {
+        "title": "AI IDEs or Autonomous Agents? Measuring the Impact of Coding Agents on Software Development",
+        "author": "Shyam Agarwal, Hao He, Bogdan Vasilescu (CMU)",
+        "url": "https://arxiv.org/abs/2601.13597",
+        "date": "January 2026",
+        "class": "research-data",
+        "pillars": [
+          4,
+          6
+        ],
+        "stat": "Agent adoption raises static-analysis warnings about 18% and cognitive complexity about 39%, persistently, even where velocity gains are weak or fade.",
+        "proves": "Agent-induced complexity debt persists regardless of velocity.",
+        "verification": "confirmed",
+        "secondary": [
+          "+36.3% commits only when agents are the first AI tool",
+          "Open-source repos; some pre-trend coefficients significant"
+        ]
+      },
+      {
+        "title": "The Specification Paradox: Rethinking Requirements Engineering in the Age of AI",
+        "author": "Tassio Sirqueira, Jessica Faciroli",
+        "url": "https://arxiv.org/abs/2608.16618",
+        "date": "August 17, 2026",
+        "class": "research-data",
+        "pillars": [
+          1
+        ],
+        "stat": "The more capable AI systems become at generating code, tests and documentation, the greater the dependence on high-quality human-produced specifications.",
+        "proves": "Cheaper generation raises the value of the spec.",
+        "verification": "confirmed",
+        "secondary": [
+          "Position paper with secondary evidence only"
+        ]
+      },
+      {
+        "title": "Software Engineering in the Agent Era From Trustworthy Change to Human Agent Software Organizations",
+        "author": "Zhongjie Wang, Mingyi Liu",
+        "url": "https://arxiv.org/abs/2609.04630",
+        "date": "September 2026",
+        "class": "research-data",
+        "pillars": [
+          5,
+          6
+        ],
+        "stat": "Execution becomes elastic while problem framing, semantic commitment, verification, integration, attention and residual-risk acceptance stay bounded by human capacity.",
+        "proves": "Theory for what stays human-bounded in the agentic SDLC.",
+        "verification": "confirmed",
+        "secondary": [
+          "Authors label it hypotheses to be tested, not laws; no original data"
+        ]
+      },
+      {
+        "title": "The New Software Lifecycle",
+        "author": "Addy Osmani",
+        "url": "https://addyosmani.com/blog/new-sdlc-vibe-coding/",
+        "date": "2026",
+        "class": "practitioner",
+        "pillars": [
+          5
+        ],
+        "stat": "Requirements, architecture and verification stay slow because they are judgment work; specification quality becomes the bottleneck.",
+        "proves": "The commodity agentic SDLC phase map, asserted rather than measured.",
+        "verification": "confirmed",
+        "secondary": [
+          "Companion essay to Google's 'The New SDLC With Vibe Coding' whitepaper; whitepaper adoption stats trace to vendor stat roundups"
+        ]
+      },
+      {
+        "title": "Spec-driven development with AI: Get started with a new open source toolkit",
+        "author": "Den Delimarsky (GitHub)",
+        "url": "https://blog.github.com/ai-and-ml/generative-ai/spec-driven-development-with-ai-get-started-with-a-new-open-source-toolkit/",
+        "date": "2025",
+        "class": "practitioner",
+        "pillars": [
+          1
+        ],
+        "stat": "Spec Kit runs Specify, Plan, Tasks and Implement, and you do not move to the next phase until the current task is fully validated.",
+        "proves": "The full-ceremony spec-as-source-of-truth model.",
+        "verification": "confirmed",
+        "secondary": [
+          "Vendor launch post; no measured outcomes"
+        ]
+      },
+      {
+        "title": "Requirements-First Feature Specs",
+        "author": "Kiro (AWS)",
+        "url": "https://kiro.dev/docs/specs/feature-specs/requirements-first/",
+        "date": "undated",
+        "class": "practitioner",
+        "pillars": [
+          1
+        ],
+        "stat": "Once you confirm the requirements, Kiro generates a design.md describing how to implement them.",
+        "proves": "Spec tools gate design on human confirmation of requirements.",
+        "verification": "confirmed",
+        "secondary": [
+          "Tasks step is 'review', not 'confirm'"
+        ]
+      },
+      {
+        "title": "Specs",
+        "author": "Kiro (AWS)",
+        "url": "https://kiro.dev/docs/specs/",
+        "date": "undated",
+        "class": "practitioner",
+        "pillars": [
+          1
+        ],
+        "stat": "Quick Spec auto-generates all three artifacts without approval gates for well-understood features.",
+        "proves": "The vendor concedes spec ceremony should scale with the change.",
+        "verification": "confirmed",
+        "secondary": []
+      },
+      {
+        "title": "Understanding Spec-Driven-Development: Kiro, spec-kit, and Tessl",
+        "author": "Birgitta Böckeler (martinfowler.com)",
+        "url": "https://martinfowler.com/articles/exploring-gen-ai/sdd-3-tools.html",
+        "date": "2025",
+        "class": "practitioner",
+        "pillars": [
+          1
+        ],
+        "stat": "Kiro turned a small bug into 4 user stories with 16 acceptance criteria; spec-kit felt like overkill for a 3-5 point story.",
+        "proves": "Up-front spec ceremony is overhead on small changes.",
+        "verification": "confirmed",
+        "secondary": [
+          "Hands-on trials, September 2025; tools may have changed"
+        ]
+      }
+    ]
   }
 ]
